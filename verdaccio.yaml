@@ -1,0 +1,76 @@
+#
+# Verdaccio 完整配置文件
+# 文件名: verdaccio.yaml
+#
+
+# 包存储目录
+storage: ./storage
+
+# 用户认证配置
+auth:
+  htpasswd:
+    file: ./htpasswd
+    # 允许注册新用户 (-1 表示无限制)
+    max_users: -1
+    # 密码加密算法
+    algorithm: bcrypt
+    # 加密轮数 (数字越小越快，但安全性稍低)
+    rounds: 5
+
+# 上游npm仓库配置
+uplinks:
+  npmjs:
+    url: https://registry.npmjs.org/
+    cache: true
+
+# 包访问权限配置
+packages:
+  # 你的插件包
+  'css-transform-to-3d-matrix-plugin':
+    # 所有人都能访问
+    access: $all
+    # 认证用户才能发布
+    publish: $authenticated
+    # 认证用户才能取消发布
+    unpublish: $authenticated
+
+  # 作用域包 (如 @mycompany/package)
+  '@*/*':
+    access: $authenticated
+    publish: $authenticated
+    unpublish: $authenticated
+
+  # 所有其他包
+  '**':
+    # 所有人都能访问
+    access: $all
+    # 认证用户才能发布
+    publish: $authenticated
+    unpublish: $authenticated
+    # 代理到上游npm仓库
+    proxy: npmjs
+
+# 服务器监听配置
+listen:
+  - 0.0.0.0:4873
+
+# Web界面配置
+web:
+  title: My Private NPM Registry
+  # 启用Web界面
+  enable: true
+  # 启用用户头像
+  gravatar: true
+  # 包排序方式
+  sort_packages: asc
+
+# 日志配置
+logs:
+  # 输出到控制台
+  - { type: stdout, format: pretty, level: http }
+
+# 最大请求体大小
+max_body_size: 100mb
+
+# 服务器超时时间
+timeout: 300s

@@ -1,0 +1,49 @@
+{
+  "name": "css-transform-to-3d-matrix-plugin",
+  "version": "1.0.0",
+  "description": "A webpack plugin that converts CSS transform properties to matrix3d format for better performance",
+  "main": "index.js",
+  "scripts": {
+    "test": "node test/example.js",
+    "publish:private": "./publish.sh",
+    "publish:patch": "npm version patch && npm publish",
+    "publish:minor": "npm version minor && npm publish", 
+    "publish:major": "npm version major && npm publish",
+    "pack:check": "npm pack --dry-run",
+    "verdaccio:start": "verdaccio --config verdaccio-config.yaml",
+    "verdaccio:start-bg": "verdaccio --config verdaccio-config.yaml &",
+    "setup:registry": "npm config set registry http://localhost:4873",
+    "setup:user": "npm adduser --registry http://localhost:4873",
+    "reset:registry": "npm config set registry https://registry.npmjs.org/"
+  },
+  "keywords": [
+    "webpack",
+    "plugin", 
+    "css",
+    "transform",
+    "matrix3d",
+    "performance",
+    "optimization"
+  ],
+  "author": "ke can",
+  "license": "MIT",
+  "engines": {
+    "node": ">=10.0.0"
+  },
+  "peerDependencies": {
+    "webpack": "^4.0.0 || ^5.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kecan/css-transform-to-3d-matrix-plugin.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kecan/css-transform-to-3d-matrix-plugin/issues"
+  },
+  "homepage": "https://github.com/kecan/css-transform-to-3d-matrix-plugin#readme",
+  "files": [
+    "index.js",
+    "README.md",
+    "LICENSE"
+  ]
+}
